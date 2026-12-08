@@ -9,6 +9,11 @@ RUN npm install
 # Copy source
 COPY . .
 
+# Optional: override the API URL at build time
+# (docker build --build-arg REACT_APP_API_URL=http://localhost:8080 .)
+ARG REACT_APP_API_URL
+RUN if [ -n "$REACT_APP_API_URL" ]; then echo "REACT_APP_API_URL=$REACT_APP_API_URL" > .env.production.local; fi
+
 # Build React app
 RUN npm run build
 
